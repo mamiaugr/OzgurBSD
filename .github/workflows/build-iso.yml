@@ -1,0 +1,73 @@
+name: ISO olustur
+
+"on":
+  workflow_dispatch:
+    inputs:
+      build_kernel:
+        description: "OZGURBSD cekirdegini derle (yavas)"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      BUILD_KERNEL: ${{ inputs.build_kernel && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Disk ac
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      # GitHub'da FreeBSD runner yok: Ubuntu icinde FreeBSD 15.2 VM acilir.
+      # sync: nfs -> ISO dogrudan workspace'e yazilir, kopya olusmaz.
+      - name: FreeBSD 15.2 icinde ISO uret
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: "15.2"
+          sync: nfs
+          envs: "BUILD_KERNEL"
+          prepare: |
+            pkg install -y git gmake
+          run: |
+            freebsd-version
+            df -h
+            sh build/build-iso.sh
+            ls -lh ozgurbsd.iso
+
+      - name: Sikistir ve parcala
+        run: |
+          xz -T0 -9 -v ozgurbsd.iso
+          sha256sum ozgurbsd.iso.xz > ozgurbsd.iso.xz.sha256
+          # Release dosya siniri 2 GiB: gerekirse parcala
+          if [ "$(stat -c%s ozgurbsd.iso.xz)" -gt 1900000000 ]; then
+            split -b 1900M -d ozgurbsd.iso.xz ozgurbsd.iso.xz.part-
+            rm ozgurbsd.iso.xz
+          fi
+          ls -lh ozgurbsd.iso.xz*
+
+      - name: Artifact yukle
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ozgurbsd-iso
+          path: ozgurbsd.iso.xz*
+          retention-days: 7
+
+      - name: Release yukle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="iso-$(date -u +%Y%m%d-%H%M)"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="$GITHUB_REF_NAME"; fi
+          NOTES="OzgurBSD live ISO (FreeBSD 15.2 taban, Plasma 6, Calamares). Parcali ise once: cat ozgurbsd.iso.xz.part-* > ozgurbsd.iso.xz && xz -d ozgurbsd.iso.xz"
+          gh release create "$TAG" ozgurbsd.iso.xz* --title "OzgurBSD ISO $TAG" --notes "$NOTES" \
+            || gh release upload "$TAG" ozgurbsd.iso.xz* --clobber
