@@ -1,0 +1,26 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ÖzgürBSD</title>
+<meta name="claude:search" content="ÖzgürBSD adlı, Plasma 6 masaüstlü FreeBSD dağıtımının Türkçe tanıtım sayfası. Özellikleri ve USB imajının nasıl oluşturulacağını anlatır.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--z:#141414;--y:#eee9f3;--m:#a66bff;--k:#e0243a;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{margin:0;background:var(--z);color:var(--y);font:17px/1.6 "Bricolage Grotesque",sans-serif}
+main{max-width:40rem;margin:auto;padding:2rem 1.25rem}svg{width:11rem}h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1;margin:.5rem 0}
+h2{margin-top:3rem;border-bottom:3px solid var(--k);padding-bottom:.3rem}dt{color:var(--m);font-weight:700;margin-top:1rem}dd{margin:0}
+pre{overflow-x:auto;border-left:3px solid var(--m);padding:1rem}</style></head><body><main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="ÖzgürBSD logosu"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a66bff"/><stop offset="1" stop-color="#e0243a"/></linearGradient></defs><rect width="200" height="200" rx="28" fill="#141414"/><g fill="none" stroke="#5b21a8" stroke-width="3"><rect x="45" y="61" width="110" height="110"/><rect x="45" y="61" width="110" height="110" transform="rotate(45 100 116)"/></g><path fill="url(#g)" fill-rule="evenodd" stroke="#141414" stroke-width="4" d="M100 54a62 62 0 1 1 0 124a62 62 0 1 1 0-124zM100 66a32 50 0 1 0 0 100a32 50 0 1 0 0-100z"/><path fill="url(#g)" d="M74 17l14 16-14 16-14-16zM126 17l14 16-14 16-14-16z"/></svg>
+<h1>ÖzgürBSD</h1><p>FreeBSD 15.2 tabanlı, Plasma 6 masaüstlü özgür işletim sistemi.</p>
+<h2>İçinde neler var?</h2><dl>
+<dt>ÖzgürMağaza ve ozpkg</dt><dd>Uygulamaları arayın, kurun, kaldırın. Altında pkg çalışır.</dd>
+<dt>Linux uygulamaları</dt><dd>Linux uyumluluk katmanı hazır gelir. Flatpak uygulamaları ozpkg ile kurulur, sanal makine olmadan Linux uyumluluk katmanında çalışır (deneysel).</dd>
+<dt>Grafik önyükleyici</dt><dd>GRUB tabanlı, mat siyah açılış menüsü.</dd>
+<dt>ÖzgürSürücü</dt><dd>Ekran kartı ve aygıt yazılımlarını birkaç tıkla kurar.</dd>
+<dt>özgürplan</dt><dd>Arka planda işlemci hızını ve güç tercihini yüke göre ayarlar.</dd>
+<dt>ozguryonetim</dt><dd>Açılış birimlerini yükler, izler ve gerektiğinde yeniden başlatır.</dd>
+<dt>Kolay kurulum</dt><dd>Canlı USB’den Calamares ile kurulur.</dd></dl>
+<h2>USB imajını oluşturun</h2><p>FreeBSD 15.2 amd64 bir bilgisayarda, root olarak:</p>
+<pre>tar -xzf ozgurbsd.tar.gz
+cd ozgurbsd
+sh build.sh</pre>
+<p>GPL-3.0-veya-sonrası ile lisanslanmıştır. Temel sistem bileşenleri kendi lisanslarını korur.</p>
+</main></body></html>
